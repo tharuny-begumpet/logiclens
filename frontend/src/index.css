@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Design Tokens & Base Typography ─────────────────────────────────────── */
+@layer base {
+  :root {
+    --ll-bg: #f8fafc;
+    --ll-surface: #ffffff;
+    --ll-border: #e2e8f0;
+    --ll-accent: #6366f1;
+    --ll-accent-soft: rgba(99, 102, 241, 0.12);
+    --ll-scroll-track: #f1f5f9;
+    --ll-scroll-thumb: #cbd5e1;
+    --ll-scroll-thumb-hover: #94a3b8;
+  }
+
+  .dark {
+    --ll-bg: #0b0d13;
+    --ll-surface: #12151f;
+    --ll-border: rgba(148, 163, 184, 0.14);
+    --ll-accent: #818cf8;
+    --ll-accent-soft: rgba(129, 140, 248, 0.14);
+    --ll-scroll-track: #0f1219;
+    --ll-scroll-thumb: #2b3244;
+    --ll-scroll-thumb-hover: #414c66;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ll-bg);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Polished slim scrollbars matching VS Code / GitHub aesthetic */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ll-scroll-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--ll-scroll-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ll-scroll-thumb-hover);
+  }
+}
+
+/* ─── Keyframe Animations (GPU-composited transform/opacity only) ────────── */
+@keyframes ll-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ll-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ll-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ll-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-6px);
+  }
+  36% {
+    transform: translateX(6px);
+  }
+  54% {
+    transform: translateX(-4px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+  90% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes ll-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ll-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ll-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ll-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px 4px rgba(99, 102, 241, 0.22);
+  }
+}
+
+@keyframes ll-door-open-left {
+  0% {
+    transform: perspective(900px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(900px) rotateY(-82deg);
+  }
+}
+
+@keyframes ll-door-open-right {
+  0% {
+    transform: perspective(900px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(900px) rotateY(82deg);
+  }
+}
+
+@keyframes ll-door-close-left {
+  0% {
+    transform: perspective(900px) rotateY(-78deg);
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg);
+  }
+}
+
+@keyframes ll-door-close-right {
+  0% {
+    transform: perspective(900px) rotateY(78deg);
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg);
+  }
+}
+
+@keyframes ll-key-pickup {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-28px) scale(1.25) rotate(-18deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-56px) scale(0.4) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ll-lock-unlock {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.08) rotate(-12deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ll-particle-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 40px), var(--ty, -60px)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes ll-confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ll-room-enter {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes ll-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ─── Reusable Utility Classes ───────────────────────────────────────────── */
+.ll-fade-in {
+  animation: ll-fade-in 260ms ease-out both;
+}
+
+.ll-slide-up {
+  animation: ll-slide-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ll-scale-in {
+  animation: ll-scale-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ll-shake {
+  animation: ll-shake 360ms ease-in-out;
+}
+
+.ll-pop {
+  animation: ll-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ll-float {
+  animation: ll-float 4s ease-in-out infinite;
+}
+
+.ll-pulse-glow {
+  animation: ll-pulse-glow 2.4s ease-in-out infinite;
+}
+
+.ll-room-enter {
+  animation: ll-room-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ll-door-left-open {
+  transform-origin: left center;
+  animation: ll-door-open-left 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ll-door-right-open {
+  transform-origin: right center;
+  animation: ll-door-open-right 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ll-door-left-close {
+  transform-origin: left center;
+  animation: ll-door-close-left 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ll-door-right-close {
+  transform-origin: right center;
+  animation: ll-door-close-right 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ll-key-pickup {
+  animation: ll-key-pickup 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ll-lock-unlock {
+  animation: ll-lock-unlock 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ll-hover-lift {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.ll-hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.ll-btn-press {
+  position: relative;
+  overflow: hidden;
+  transition: transform 120ms ease, background-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.ll-btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ll-btn-press::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 10%, transparent 10.01%);
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 450ms ease, opacity 600ms ease;
+  pointer-events: none;
+}
+
+.ll-btn-press:active:not(:disabled)::after {
+  transform: scale(0);
+  opacity: 0.55;
+  transition: 0s;
+}
+
+.ll-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.14) 25%,
+    rgba(148, 163, 184, 0.26) 50%,
+    rgba(148, 163, 184, 0.14) 75%
+  );
+  background-size: 200% 100%;
+  animation: ll-shimmer 1.6s ease-in-out infinite;
+}
+
+.ll-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .ll-glass {
+  background: rgba(15, 20, 32, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.ll-progress-bar {
+  transform-origin: left center;
+  animation: ll-progress-fill 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
